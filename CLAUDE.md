@@ -65,6 +65,20 @@ And, if `-i` is passed, an `init` kernel with the same signature. `A`, `B`, `C` 
 - `#ifndef UNROLL` guard so the outer runner can inject it through `-H`.
 - For correctness tests, write results to `C` and compare with `--reference-c` + `--compare-tolerance`.
 
+## Branches
+
+- `f2fp-may-and-june` (this branch, created 2026-05-30) is the unified working branch: `origin/f2fp-deep-dive` plus the host cleanup commits and `docs/HARNESS.md`. Work here or on `origin/f2fp-deep-dive`.
+- `origin/f2fp-deep-dive` is the canonical research branch and holds the `b300_clean/` rigor corpus (`B300_TRUE_REFERENCE.md`, `CURIOSITY_LIST_V4.md`).
+- A local `f2fp-deep-dive` that shares no ancestor with `origin/f2fp-deep-dive` is the old GPG-signed lineage, not lost work. Origin's history was rewritten to strip the signatures (same messages, trees and dates, new hashes) and then grew past 2,150 commits. The local branch adds only six Claude cleanup commits from 2026-05-16, tagged `local-f2fp-backup-20260530`, so ignore its "diverged" status and its older corpus.
+- `origin/wip` has a simplified host (~488 lines, PTX-to-cubin pipeline) that breaks the CLI the bench drivers rely on (`-A/-B/-C`, `-0/-1/-2`, `--server`). Never merge it wholesale; borrow ideas from it (GPU-side RNG, cubin handling) in small commits that keep the CLI.
+- `main` is a stale 2025 stub without this file.
+
+## Commits and cleanups
+
+- The commit log is the primary index of findings, so a commit message states the finding, not the files (for example `V44: B300 SMEM bank conflicts WAY cheaper than textbook`). Keep each finding, and each cleanup, to one logical change per commit so it can be reviewed or reverted on its own.
+- Keep `bench_*.cu` and the other kernels in `tests/` even when they look stale, and keep CLI flags even when they look unused. Hundreds of research kernels and the drivers `tests/run_microbench.sh` and `tests/run_pipe_matrix.sh` depend on the CLI, and old research is re-run with `--reuse-cubin` against cubins dumped months ago. When in doubt, leave it.
+- Don't edit the top-level research docs (`F2FP_DEEP_DIVE.md`, `B300_PIPE_CATALOG.md`, `FUTURE_IDEAS.md`, `SKEPTICAL_LIST.md`, `MICROBENCH_RESULTS_GPU1.md`) unless asked.
+
 ---
 
 ## CRITICAL: B300 Benchmarking Methodology
